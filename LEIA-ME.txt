@@ -1,0 +1,91 @@
+DRINKS DO JOÃO — como usar o cardápio
+====================================
+
+O que tem nesta pasta
+- index.html ........ o cardápio (açaí e drinks)
+- acompanhar.html ... o cliente coloca o código (tipo DJ-4F7K) e vê o status
+- admin.html ........ área do dono: pedidos e estoque (protegida por PIN)
+- server.js ......... o programinha que guarda os pedidos e o estoque
+- ruas.json ......... lista das ruas de Campo Grande
+- js/config.js ...... aqui você muda preços, itens e o WhatsApp
+
+1) Colocar o seu PIN (obrigatório antes de publicar)
+   Abra o arquivo server.js e procure ADMIN_PIN.
+   O valor de teste agora é 1004. Ele é temporário. Troque por um número
+   só seu antes de publicar (pode ter o tamanho que você quiser).
+   Sem trocar, qualquer um que souber o PIN de teste entra na área do dono.
+
+2) Rodar no computador
+   - Instale o Node.js em https://nodejs.org (versão LTS).
+   - Abra o terminal na pasta deste site.
+   - Digite:  node server.js
+   - Abra no navegador:  http://localhost:3000
+   - A área do dono fica em:  http://localhost:3000/admin
+
+3) Como o pedido funciona
+   O cliente monta o açaí ou escolhe um drink, preenche o endereço e confirma.
+   O site gera um código e abre uma tela obrigatória: "Enviar pedido no WhatsApp".
+   Não dá para pular essa tela. O pedido só segue quando a pessoa toca no botão
+   e a mensagem vai para o WhatsApp privado: +55 67 9236-1282.
+   Depois ela pode acompanhar pelo código.
+
+4) Mudar o cardápio
+   Abra js/config.js. Lá estão os drinks, o açaí no copo, os acompanhamentos
+   e o número do WhatsApp. Se um item ainda não tem preço, deixe "null"
+   que aparece "consulte". Não invente valor.
+
+5) Estoque (só na área do dono)
+   Depois de entrar em /admin com o PIN, abra a aba "Estoque".
+   Marque Tem ou Não tem em cada item (drinks, açaí no copo e acompanhamentos).
+   Também dá para "Marcar tudo: Tem" ou "Marcar tudo: Não tem".
+   O que estiver em falta aparece no cardápio dos clientes riscado, com o
+   aviso "Em falta" e o botão desligado. Item sem registro conta como Tem.
+
+   O estoque é salvo no servidor (data/estoque.json) e também neste aparelho.
+   Se o server.js não estiver ligado, o cardápio tenta usar o que ficou
+   salvo no navegador. Em hospedagem só de arquivos (Netlify Drop, GitHub
+   Pages), o estoque não é compartilhado com os clientes: funciona só no
+   navegador em que você marcou. Para todos verem, use o server.js
+   (no computador, no Render ou no Railway).
+
+6) Colocar o site na internet (de graça)
+   Para o status do pedido e o estoque funcionarem para todo mundo (você
+   atualiza e o cliente vê), o servidor precisa ficar ligado. Serviços
+   com plano grátis:
+   - Render (render.com): crie um "Web Service", aponte para esta pasta,
+     comando de início: node server.js
+   - Railway (railway.app): também use node server.js
+
+   Nesses serviços, coloque a variável ADMIN_PIN com o seu PIN.
+
+   Atenção: sites só de arquivo estático (Netlify Drop, GitHub Pages, Drive)
+   mostram o cardápio, mas NÃO compartilham o status do pedido nem o
+   estoque, porque não rodam o server.js. Para acompanhar pedido e
+   estoque, use Render ou Railway.
+
+7) WhatsApp
+   Os pedidos vão só para +55 67 9236-1282.
+   Se um dia mudar o número, edite WHATSAPP_NUMBER em js/config.js
+   (só dígitos, começando com 55).
+
+8) Taxa de entrega e endereço da loja
+   A taxa é calculada da loja até a rua que o cliente escolhe.
+
+   A loja está em: Rua Guilhermo Sória Ybanes, 387, Campo Grande, MS.
+   Para mudar o endereço da loja:
+   - Abra js/config.js
+   - Troque STORE_ADDRESS, STORE_LAT e STORE_LON
+   - A latitude e a longitude podem ser vistas no Google Maps ou no OpenStreetMap
+     (clique no ponto da loja e copie as coordenadas).
+
+   As faixas da taxa também ficam em js/config.js, na lista FEE_BANDS:
+   - ateKm: 3, valor: 5    → até 3 km custa R$ 5
+   - ateKm: 6, valor: 8    → de 3 a 6 km custa R$ 8
+   - ateKm: null, valor: 10 → acima de 6 km custa R$ 10
+   MAX_DELIVERY_KM é o limite (hoje 20 km). Acima disso o site avisa
+   "fora da área de entrega, combine pelo WhatsApp".
+
+   Atenção: essas faixas foram uma sugestão da conversa, não um preço
+   oficial fechado. Troque os números quando decidir os valores de verdade.
+
+   A taxa é uma estimativa pela rua (o número da casa não entra na conta).

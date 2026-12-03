@@ -1,0 +1,13 @@
+{
+  "name": "cardapio-drinks-do-joao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cardápio e pedidos do Drinks do João",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
